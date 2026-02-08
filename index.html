@@ -1,0 +1,121 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg,#ffd6e0,#ffeef2);
+    overflow:hidden;
+    text-align:center;
+}
+
+/* NEW main heading */
+h1{
+    margin-top:90px;
+    font-size:50px;
+    color:#ff4d6d;
+}
+
+/* question text under heading */
+p{
+    font-size:30px;
+    color:#ff4d6d;
+    margin-top:10px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:15px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#444;
+    color:white;
+    position:absolute;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(0); opacity:1;}
+    to{ transform:translateY(-110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>To my baby Kemmy 💖</h1>
+<p id="title">Will you be my Valentine? 🥺💘</p>
+
+<button id="yes" onclick="yesClicked()">YES 😍</button>
+<button id="no" onmouseover="moveButton()">NO 🙃</button>
+
+<script>
+let messages = [
+"Are you sure? 😭",
+"Think again 😂",
+"I have snacks though 🍫",
+"Don't break my heart 💔",
+"Last chance 👀"
+];
+
+let msgIndex = 0;
+
+function yesClicked(){
+    document.body.innerHTML =
+    "<h1 style='margin-top:150px;color:#ff4d6d;'>For real 💘🎉<br>You just made me the happiest person win😭💖</h1>";
+}
+
+function moveButton(){
+    let btn = document.getElementById("no");
+    let x = Math.random()*(window.innerWidth-100);
+    let y = Math.random()*(window.innerHeight-100);
+
+    btn.style.left = x+"px";
+    btn.style.top = y+"px";
+
+    document.getElementById("title").innerText =
+        messages[msgIndex % messages.length];
+
+    msgIndex++;
+}
+
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerText="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove()},6000);
+},500);
+</script>
+
+</body>
+</html>
